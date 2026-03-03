@@ -1,0 +1,35 @@
+.employees-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+
+  .employees-header {
+    .spacer {
+      flex: 1 1 auto;
+    }
+  }
+
+  .employees-content {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .employees-table-card {
+      .employees-table {
+        width: 100%;
+        
+        .status-badge {
+          padding: 4px 8px;
+          border-radius: 12px;
+          font-size: 12px;
+          font-weight: 500;
+          background: #f44336;
+          color: white;
+
+          &.active {
+            background: #4caf50;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<div class="tasks-container">
+  <mat-toolbar color="primary" class="tasks-header">
+    <span>Task Management</span>
+    <span class="spacer"></span>
+    <button mat-raised-button color="accent" (click)="addTask()">
+      <mat-icon>add</mat-icon>
+      Add Task
+    </button>
+  </mat-toolbar>
+
+  <div class="tasks-content">
+    <mat-card class="tasks-table-card">
+      <mat-card-content>
+        <table mat-table [dataSource]="tasks" class="tasks-table">
+          <!-- ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> ID </th>
+            <td mat-cell *matCellDef="let task"> {{task.id}} </td>
+          </ng-container>
+
+          <!-- Title Column -->
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef> Title </th>
+            <td mat-cell *matCellDef="let task"> {{task.title}} </td>
+          </ng-container>
+
+          <!-- Assigned To Column -->
+          <ng-container matColumnDef="assignedTo">
+            <th mat-header-cell *matHeaderCellDef> Assigned To </th>
+            <td mat-cell *matCellDef="let task"> {{task.assignedTo}} </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef> Status </th>
+            <td mat-cell *matCellDef="let task"> 
+              <span class="status-badge" [class.in-progress]="task.status === 'in-progress'" [class.pending]="task.status === 'pending'">
+                {{task.status}}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Priority Column -->
+          <ng-container matColumnDef="priority">
+            <th mat-header-cell *matHeaderCellDef> Priority </th>
+            <td mat-cell *matCellDef="let task"> 
+              <span class="priority-badge" [class.high]="task.priority === 'high'" [class.medium]="task.priority === 'medium'">
+                {{task.priority}}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Due Date Column -->
+          <ng-container matColumnDef="dueDate">
+            <th mat-header-cell *matHeaderCellDef> Due Date </th>
+            <td mat-cell *matCellDef="let task"> {{task.dueDate}} </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let task">
+              <button mat-icon-button color="primary" (click)="editTask(task)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteTask(task)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
